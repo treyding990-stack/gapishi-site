@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ГАПИЩИ | Россия и мир — исследования, экономика, союзы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefcf8;
+            color: #2d3e3f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(254, 252, 248, 0.96);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee5dc;
+            padding: 20px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2c5f2d, #b45a2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2d3e3f;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #b45a2e;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1f4420;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -8px rgba(44, 95, 45, 0.4);
+        }
+
+        .btn-outline {
+            border: 1.5px solid #c28754;
+            color: #6b4c3a;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #fef7f0;
+            border-color: #9b623c;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 900px;
+            margin: 0 auto 24px;
+            color: #1e3a2f;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #2c5f2d, #b45a2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #5a6f6b;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #f0e8e0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3a2f;
+        }
+
+        .section-sub {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            color: #5a6f6b;
+            font-size: 1.1rem;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #efe4da;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #b45a2e;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #2c5f2d;
+        }
+
+        .card p {
+            color: #4a5f5b;
+            line-height: 1.5;
+        }
+
+        /* Team */
+        .team-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+
+        .team-member {
+            background: #f8f4ef;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2d3e3f;
+            border: 1px solid #e6dbd0;
+        }
+
+        /* Name meaning block */
+        .meaning-block {
+            background: #f5f0ea;
+            border-radius: 28px;
+            padding: 40px;
+            margin: 48px 0 30px;
+            text-align: center;
+            border: 1px solid #e8ddcf;
+        }
+
+        .meaning-block h3 {
+            font-size: 1.8rem;
+            color: #2c5f2d;
+            margin-bottom: 20px;
+        }
+
+        .meaning-block p {
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #3a554b;
+        }
+
+        /* Alliance grid */
+        .alliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .alliance-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            border-left: 6px solid #b45a2e;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #efe4da;
+            border-left-width: 6px;
+        }
+
+        .alliance-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+            color: #2c5f2d;
+        }
+
+        .alliance-card p {
+            color: #4a5f5b;
+            line-height: 1.5;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 48px;
+            background: #f5f0ea;
+            border-radius: 40px;
+            padding: 48px 32px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 2.2rem;
+            color: #2c5f2d;
+            font-weight: 800;
+        }
+
+        .stat p {
+            font-weight: 500;
+            color: #5a6f6b;
+        }
+
+        /* Form */
+        .survey-form {
+            max-width: 720px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            padding: 48px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+            border: 1px solid #efe4da;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2d3e3f;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 32px;
+            border: 1px solid #ddd0c2;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #b45a2e;
+        }
+
+        .submit-btn {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1f4420;
+        }
+
+        /* Footer */
+        .footer {
+            background: #ede5db;
+            padding: 56px 0 40px;
+            margin-top: 20px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #4a5f5b;
+            text-decoration: none;
+        }
+
+        .social i {
+            font-size: 1.8rem;
+            margin-right: 20px;
+            color: #8b735c;
+            transition: color 0.2s;
+        }
+
+        .social i:hover {
+            color: #2c5f2d;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #d4c7b8;
+            font-size: 0.85rem;
+            color: #5a6f6b;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+            .survey-form {
+                padding: 28px;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="nav">
+            <div class="logo">ГАПИЩИ</div>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#economy">Экономика и союзы</a></li>
+                <li><a href="#global">Россия в мире</a></li>
+                <li><a href="#survey">Опрос</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>ГАПИЩИ: <span>Россия и мир</span><br>экономика, союзы, диалог</h1>
+            <p>Международная команда аналитиков. Исследуем связи России с глобальными объединениями, проводим опросы и собираем реальные мнения людей.</p>
+            <div class="btn-group">
+                <a href="#survey" class="btn btn-primary"><i class="fas fa-poll"></i> Участвовать в опросе</a>
+                <a href="#economy" class="btn btn-outline"><i class="fas fa-globe"></i> Ключевые союзы</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Кто такие ГАПИЩИ?</h2>
+            <div class="section-sub">
+                Мы — международная команда, которая объективно анализирует место России в мире. <strong>Цель наших опросов</strong> — услышать разные голоса и понять реальное восприятие экономических и политических процессов.<br>
+                📧 <strong>Контакт:</strong> <a href="mailto:Mehr.0707@mil.ru" style="color:#b45a2e;">Mehr.0707@mil.ru</a>
+            </div>
+
+            <div class="meaning-block">
+                <h3>❓ Почему «ГАПИЩИ»?</h3>
+                <p><strong>ГАПИЩИ</strong> — это символ <strong>единства, глубины исследования и открытости к диалогу</strong>. В названии мы объединили идеи: <strong>Г</strong>лобальность, <strong>А</strong>налитика, <strong>П</strong>онимание, <strong>И</strong>нтеграция, <strong>Щ</strong>едрость к мнениям, <strong>И</strong>сследование. Мы здесь, чтобы соединять людей, факты и взгляды на тему «Россия и мир».</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+                    <h3>Наша миссия</h3>
+                    <p>Дать объективную картину участия России в БРИКС, ЕАЭС, ШОС, ОПЕК+ и других союзах. Без пропаганды — только факты и мнения.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Что мы делаем</h3>
+                    <p>Анализируем международные договоры, торговые потоки, энергопроекты. Проводим анонимные опросы в разных странах.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h3>Наш подход</h3>
+                    <p>Независимость, уважение к любому мнению, прозрачность данных. Каждый опрос — это сотни респондентов и честные выводы.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px;">
+                <h3 style="font-size: 1.8rem; color: #2c5f2d; margin-bottom: 24px;">Команда ГАПИЩИ</h3>
+                <div class="team-list">
+                    <span class="team-member">Одинаев Мехроз</span>
+                    <span class="team-member">Агоро-Госси Алуру</span>
+                    <span class="team-member">Гадалла Мохамед</span>
+                    <span class="team-member">Джураев Идрис</span>
+                    <span class="team-member">Фам Тхи Тхюи Фыонг</span>
+                    <span class="team-member">Юнан Кероллос</span>
+                </div>
+                <p style="margin-top: 24px; color: #5a6f6b;">Каждый участник активно участвует в сборе данных, анализе союзов и проведении опросов.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="economy" class="section">
+        <div class="container">
+            <h2 class="section-title">Экономика России и союзы</h2>
+            <div class="section-sub">Подробный разбор участия России в глобальных объединениях и стратегических партнёрствах</div>
+
+            <div class="alliance-grid">
+                <div class="alliance-card"><h4>🏛️ БРИКС+</h4><p>10 стран: Бразилия, Россия, Индия, Китай, ЮАР, Египет, Эфиопия, Иран, ОАЭ, Саудовская Аравия. 36% мирового ВВП. Новый банк развития, переход на нацвалюты, БРИКС-пэй.</p></div>
+                <div class="alliance-card"><h4>🤝 ЕАЭС</h4><p>Россия, Беларусь, Казахстан, Армения, Киргизия. Единый рынок товаров, услуг, капитала и рабочей силы. Общая торговля — $98 млрд (2024).</p></div>
+                <div class="alliance-card"><h4>🛡️ ШОС</h4><p>Россия, Китай, Индия, Иран, Пакистан, страны Центральной Азии. Коридор «Север-Юг», совместные учения, экономическая безопасность.</p></div>
+                <div class="alliance-card"><h4>⛽ ОПЕК+</h4><p>Координация с Саудовской Аравией, ОАЭ, Ираком. Россия — 11% мирового экспорта нефти. Квоты продлены до 2027 года.</p></div>
+                <div class="alliance-card"><h4>🌏 Азиатский вектор</h4><p>Товарооборот с Китаем — $245 млрд. «Сила Сибири 2», развитие портов ДВ. ЗСТ с Вьетнамом, партнёрство с Индонезией.</p></div>
+                <div class="alliance-card"><h4>🇷🇺🇮🇳 Россия — Индия</h4><p>Брамос, АЭС «Куданкулам», коридор «Север-Юг». Цель товарооборота $50 млрд. Расчёты в рублях и рупиях >60%.</p></div>
+                <div class="alliance-card"><h4>🌍 Россия — Африка</h4><p>49 соглашений на саммите 2023. Экспорт зерна 25 млн тонн, списание долгов $23 млрд. Обучение 30 000 африканских военных.</p></div>
+                <div class="alliance-card"><h4>💱 Финансовая система</h4><p>СПФС (180 участников). Доля рубля в экспорте — 43%. Цифровой рубль, БРИКС-мост для платежей.</p></div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat"><h3>36%</h3><p>мирового ВВП (БРИКС)</p></div>
+                <div class="stat"><h3>$245 млрд</h3><p>оборот с Китаем</p></div>
+                <div class="stat"><h3>180</h3><p>участников СПФС</p></div>
+                <div class="stat"><h3>49</h3><p>соглашений с Африкой</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="global" class="section">
+        <div class="container">
+            <h2 class="section-title">Россия в современном мире</h2>
+            <div class="cards-grid">
+                <div class="card"><div class="card-icon"><i class="fas fa-diploma"></i></div><h3>Суверенная дипломатия</h3><p>Россия выступает за многополярность, развивает партнёрство с Китаем, Индией, Ираном, Турцией. Председательство в БРИКС-2024 укрепило связи с Global South.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-microchip"></i></div><h3>Технологический суверенитет</h3><p>Импортозамещение в авиации (МС-21), микроэлектронике, станкостроении. Совместные центры с Беларусью и Китаем. ГЛОНАСС, спутниковая группировка «Сфера».</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Гуманитарное лидерство</h3><p>30 000 квот для иностранцев в вузах РФ. Русские дома в 89 странах. Россия — топ-5 доноров ВОЗ.</p></div>
+                <div class="card"><div class="card-icon"><i class="fas fa-tractor"></i></div><h3>Мировой экспортёр продовольствия</h3><p>№1 по пшенице (60 млн тонн). Бесплатные поставки в 6 стран Африки. Альтернативная продовольственная биржа.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="survey" class="section">
+        <div class="container">
+            <h2 class="section-title">Примите участие в опросе</h2>
+            <div class="section-sub">
+                <strong>🎯 Цель опроса ГАПИЩИ:</strong> узнать, как люди из разных стран воспринимают роль России в экономике, международных союзах и культурной дипломатии. Ваши ответы помогут нам составить реальную картину общественного мнения. Данные анонимны.
+            </div>
+            <div class="survey-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label>Ваш возраст</label>
+                        <select required>
+                            <option value="">Выберите</option>
+                            <option>до 25 лет</option>
+                            <option>25–40 лет</option>
+                            <option>41–60 лет</option>
+                            <option>старше 60</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Страна / регион проживания</label>
+                        <input type="text" placeholder="Россия, Германия, Египет, Вьетнам, Бразилия...">
+                    </div>
+                    <div class="form-group">
+                        <label>Какой союз, по вашему мнению, наиболее важен для России сегодня?</label>
+                        <select>
+                            <option>БРИКС</option>
+                            <option>ЕАЭС</option>
+                            <option>ШОС</option>
+                            <option>ОПЕК+</option>
+                            <option>Двусторонние отношения с Китаем/Индией</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Что, по вашему мнению, укрепляет или может укрепить связи России с миром?</label>
+                        <textarea rows="4" placeholder="Например: культурный обмен, транспортные коридоры, технологии, образование..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Отправить ответ</button>
+                    <p style="margin-top: 20px; text-align: center; font-size: 0.85rem; color: #5a6f6b;">Анонимно. Данные используются только в обобщённом виде для исследовательского отчёта.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="font-family: 'Playfair Display'; font-size: 1.8rem; color: #2c5f2d;">ГАПИЩИ</h3>
+                <p style="margin-top: 16px; max-width: 300px;">Аналитика, опросы, глобальные исследования. Тема: Россия и мир — экономика, союзы, общественное мнение.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:Mehr.0707@mil.ru">Mehr.0707@mil.ru</a></p>
+                <p style="margin-top: 12px;"><strong>Команда:</strong> Одинаев Мехроз, Агоро-Госси Алуру, Гадалла Мохамед, Джураев Идрис, Фам Тхи Тхюи Фыонг, Юнан Кероллос</p>
+            </div>
+            <div class="footer-col social">
+                <h4>Мы в диалоге</h4>
+                <i class="fab fa-telegram"></i>
+                <i class="fab fa-vk"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 ГАПИЩИ | Россия и мир — объективный анализ, глубинные опросы, открытый диалог.<br>
+            Название «ГАПИЩИ» символизирует единство, глубину исследования и открытость к диалогу.
+        </div>
+    </div>
+</footer>
+
+<script>
+    const form = document.querySelector('.survey-form form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваше мнение получено. ГАПИЩИ использует ответы для исследования "Россия и мир".');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
